@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <!--
+    Isogonic — app icon.
+
+    On a sectional chart, lines of equal magnetic variation are dashed magenta
+    curves. Exactly one is special: the AGONIC line, where variation is zero
+    and magnetic north finally agrees with true north. That is the solid one.
+    The mark is therefore the app's premise rather than a picture of it — the
+    invisible correction between what the compass says and what is true.
+
+    Three constraints shaped the drawing:
+      • It must read at 40 pt, so there are three strokes and they are heavy.
+      • It must read as a composed SYMBOL, not a crop of a larger texture, so
+        every curve is contained with real margin and nothing bleeds off the
+        edge.
+      • No glow, no bevel, no inner shadow. All three mush at small sizes and
+        date an icon within a year.
+  -->
+  <defs>
+    <linearGradient id="ground" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#1A1A21"/>
+      <stop offset="55%" stop-color="#0C0C11"/>
+      <stop offset="100%" stop-color="#000000"/>
+    </linearGradient>
+
+    <linearGradient id="agonic" x1="0.35" y1="0" x2="0.65" y2="1">
+      <stop offset="0%" stop-color="#FF5CB0"/>
+      <stop offset="48%" stop-color="#E0218A"/>
+      <stop offset="100%" stop-color="#BE1178"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1024" height="1024" fill="url(#ground)"/>
+
+  <!--
+    The two flanking isogonic lines. Shorter than the agonic and inset from
+    the edges, so the group reads as a family with a centre rather than as a
+    repeating pattern.
+
+    All three bow the SAME way. Mirroring them would be prettier and wrong:
+    the real family leans together across a chart, and mirrored curves read as
+    a decorative bracket instead of as isogones. The right-hand line is also
+    carried slightly brighter than the left, which is what stops the group
+    from collapsing into symmetry.
+  -->
+  <g fill="none" stroke="#E0218A" stroke-linecap="round" stroke-width="38"
+     stroke-dasharray="70 66">
+    <path d="M 268 258 C 206 440, 210 620, 282 782" stroke-opacity="0.44"/>
+    <path d="M 762 258 C 700 440, 704 620, 776 782" stroke-opacity="0.62"/>
+  </g>
+
+  <!-- The agonic line: solid, brightest, tallest. The one that is different. -->
+  <path d="M 522 148 C 452 402, 456 636, 532 876"
+        fill="none" stroke="url(#agonic)" stroke-width="58" stroke-linecap="round"/>
+</svg>

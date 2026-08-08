@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support, Isogonic</title>
+<meta name="description" content="Support and common questions for Isogonic, the flight computer for pilots.">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="site"><img class="mark" src="mark.svg" alt=""><span class="name">Isogonic</span><nav><a href="index.html">Overview</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="support.html" style="color:var(--brand)">Support</a></nav></header>
+<h1>Support</h1><p><strong><a href="https://github.com/Nadir-Bensalah/Isogonic/issues">https://github.com/Nadir-Bensalah/Isogonic/issues</a></strong> Write to us and a human answers. There is no ticket system and no chatbot. If you are reporting a wrong number, please include the exact inputs you typed, the answer Isogonic gave, and the answer you expected. That is usually enough to reproduce it in a minute.</p>
+<h2>Common questions</h2>
+<h3>Can I use Isogonic on the FAA written exam?</h3>
+<p>No. Personal electronic devices are not permitted in the testing room. FAA knowledge tests allow a mechanical E6B or an approved dedicated electronic flight computer with erasable memory. Isogonic is built for preparing for the exam, for the checkride, and for real flying.</p>
+<h3>Can I use it on my checkride?</h3>
+<p>That is your examiner&#x27;s call, and most allow it. The ACS explicitly permits an Electronic Flight Bag and accepts a computer-generated flight plan. Two things worth knowing. Expect to be asked how a number was derived, which is exactly why every result in Isogonic opens into its full derivation. And expect the examiner to &quot;fail&quot; your device to see what you do next; have a backup, and know the mental shortcuts. Isogonic shows those beside each exact answer, with the error each one carries.</p>
+<h3>Why does it ask me to confirm the aircraft profile?</h3>
+<p>Because the included templates are published *type* figures, and your aircraft is not the type. The basic empty weight and empty CG belong to one individual airframe and come from its most recent weighing record. An aircraft in service commonly differs from the handbook by a meaningful margin of accumulated equipment. That single number silently invalidates every downstream result while looking entirely normal, which is why Isogonic will not show you a result until you have checked it.</p>
+<h3>The CG moves between take-off and landing. Is that right?</h3>
+<p>Yes, and it is the reason the whole path is drawn rather than just two points. Burning fuel removes weight at the fuel station&#x27;s arm, so the centre of gravity shifts away from it. In moment-versus-weight space that shift is a straight line, but in CG-versus-weight space it is a curve, which means the CG can leave the envelope somewhere in the middle of the flight while both the take-off and landing points are perfectly legal. Isogonic samples the entire burn and reports the worst point.</p>
+<h3>Can I use kilograms and millimetres?</h3>
+<p>Yes. Units are set per quantity, not globally, because that is how real flying works: a French pilot flies in knots and feet, fuels in litres and weighs in kilograms. There are four presets, US, International, UK and glider, and every field can be overridden individually.</p>
+<h3>Why does the app need no permissions and no network?</h3>
+<p>Because it genuinely does not use them. Isogonic makes no network requests of any kind. Every calculation happens on the device, and nothing you type leaves it. That is also why it works at zero bars.</p>
+<h3>Does it sync between my devices?</h3>
+<p>Not in version 1.0. Data lives on the device it was entered on. If you have iCloud Backup enabled, your device backup includes it as it would for any app.</p>
+<h3>Why is the density altitude different from the one I get elsewhere?</h3>
+<p>Almost certainly because Isogonic is right and the other one is rounding. The decimal constants for the standard atmosphere that circulate on the web disagree with each other in the fifth decimal place. One widely copied value produces roughly eighteen feet of density altitude at exact standard conditions, where the answer must be exactly zero. Isogonic derives every constant from first principles instead of transcribing them, and returns exactly zero at ISA. If you provide a dew point, Isogonic also accounts for humidity, which raises density altitude, often by another 100 to 250 feet on a hot, damp day. Most tools ignore it.</p>
+<h3>I found a calculation I think is wrong.</h3>
+<p>Please tell us, with the inputs. Every formula in the app is covered by an automated test suite, and if you have found a case the tests miss, that case becomes a test.</p>
+<h2>Requesting a feature</h2>
+<p>Tell us what you were trying to do when you wanted it. The workflow is more useful to us than the feature name, and it is usually what makes the design obvious.</p>
+<footer class="site">
+  <span>Isogonic, a flight computer for pilots.</span>
+  <a href="privacy.html">Privacy</a>
+  <a href="terms.html">Terms</a>
+  <a href="support.html">Support</a>
+</footer>
+</div>
+</body>
+</html>
